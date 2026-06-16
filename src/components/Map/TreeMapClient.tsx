@@ -49,10 +49,14 @@ function MapUpdater({ area }: { area: MapArea }) {
 
 export default function TreeMapClient({ trees, currentArea, onSelectTree, isAddMode, onMapClick }: TreeMapClientProps) {
   const [mounted, setMounted] = useState(false);
+  const [fullImageUrl, setFullImageUrl] = useState('');
 
   useEffect(() => {
     setMounted(true);
-  }, []);
+    // Vercel本番環境とローカル環境の両方で、正しい絶対URLを作成する
+    const origin = window.location.origin;
+    setFullImageUrl(`${origin}${currentArea.url}`);
+  }, [currentArea.url]);
 
   if (!mounted) return <div className="h-full w-full bg-gray-100" />;
 
@@ -70,21 +74,23 @@ export default function TreeMapClient({ trees, currentArea, onSelectTree, isAddM
         maxBoundsViscosity={1.0}
         minZoom={-2}
         maxZoom={2}
-        zoomControl={false} // UIをすっきりさせるためズームコントロールは非表示か、必要に応じてtrueに
-        className="h-full w-full bg-[#f0f0f0]" // 画像の背景色
+        zoomControl={false}
+        className="h-full w-full bg-[#f0f0f0]"
       >
         <MapUpdater area={currentArea} />
         <MapEvents isAddMode={isAddMode} onMapClick={onMapClick} />
         
-        <ImageOverlay
-          url={currentArea.url}
-          bounds={bounds}
-        />
+        {fullImageUrl && (
+          <ImageOverlay
+            url={fullImageUrl}
+            bounds={bounds}
+          />
+        )}
 
         {areaTrees.map((tree) => (
           <Marker 
             key={tree.id} 
-            position={[tree.location.y, tree.location.x]} // Leaflet position is [lat(y), lng(x)]
+            position={[tree.location.y, tree.location.x]}
             icon={customIcon}
             eventHandlers={{
               click: () => onSelectTree(tree),
