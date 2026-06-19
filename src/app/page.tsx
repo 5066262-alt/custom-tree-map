@@ -43,7 +43,7 @@ export default function Home() {
     if (searchQuery.trim() !== '') {
       const query = searchQuery.toLowerCase();
       result = result.filter(tree => 
-        tree.species.toLowerCase().includes(query) || 
+        (tree as any).species.toLowerCase().includes(query) || 
         (tree.notes && tree.notes.toLowerCase().includes(query))
       );
     }
