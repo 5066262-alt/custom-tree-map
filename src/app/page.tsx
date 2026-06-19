@@ -12,7 +12,9 @@ import { MAP_AREAS } from '../data/mapAreas';
 import { Plus, Trees, MapPin, ChevronDown } from 'lucide-react';
 
 export default function Home() {
-  const { trees, isLoaded, saveTree, deleteTree } = useTrees();
+// loading という名前を、この画面が求めている isLoaded という名前に変換して受け取ります！
+// さらに、データを保存する関数（addTree）を saveTree という名前で使えるようにします。
+  const { trees, loading, addTree: saveTree } = useTrees();
   
   // エリア管理
   const [currentAreaId, setCurrentAreaId] = useState<string>('A');
@@ -58,7 +60,7 @@ export default function Home() {
     return result;
   }, [trees, searchQuery, sortBy]);
 
-  if (!isLoaded) {
+  if (loading) {
     return (
       <div className="h-screen w-full flex items-center justify-center bg-gray-50">
         <div className="animate-pulse flex flex-col items-center gap-4">

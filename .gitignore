@@ -1,4 +1,5 @@
 node_modules/
 .next/
-node_modules/
-.next/
+
+# 秘密の鍵が書かれたファイルをGitHubのアップロード対象から外します
+.env*.local
